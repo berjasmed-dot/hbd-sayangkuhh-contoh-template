@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesial Untukmu ❤️</title>
+    <style>
+        :root {
+            --pink-bg: #ffdee6;
+            --pink-dark: #ff6584;
+            --pink-light: #ffb3c6;
+            --text-color: #643943;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            background-image: radial-gradient(#fff 20%, transparent 20%), radial-gradient(#fff 20%, transparent 20%);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--text-color);
+        }
+
+        /* Background Hati Berjatuhan */
+        .heart-bg {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.6;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) translateX(0) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-10vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Container Utama / Layar */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 450px;
+            height: 100%;
+            padding: 20px;
+            text-align: center;
+            z-index: 10;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .screen.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .instruction-text {
+            font-size: 0.95rem;
+            margin-top: 25px;
+            font-weight: bold;
+            color: var(--pink-dark);
+        }
+
+        .btn-next {
+            background-color: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 101, 132, 0.4);
+            transition: all 0.2s ease;
+            margin-top: 15px;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            background-color: #ff476c;
+        }
+
+        /* --- SCREEN 1: AMPLOP & WAX SEAL --- */
+        .envelope-wrapper {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            background-color: #ff85a2;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 0 0 8px 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0; left: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 95px solid #ff99b2;
+            transform-origin: top;
+            transition: transform 0.4s ease;
+            z-index: 4;
+        }
+
+        .pocket {
+            position: absolute;
+            bottom: 0; left: 0;
+            border-left: 140px solid #ff7096;
+            border-right: 140px solid #ff7096;
+            border-bottom: 90px solid #ff7096;
+            border-top: 90px solid transparent;
+            border-radius: 0 0 8px 8px;
+            z-index: 3;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 75px; left: 120px;
+            width: 40px; height: 40px;
+            background-color: #ffd166;
+            border-radius: 50%;
+            z-index: 5;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .card-inside {
+            position: absolute;
+            top: 5px; left: 10px;
+            width: 260px; height: 165px;
+            background-color: white;
+            border-radius: 6px;
+            padding: 15px;
+            z-index: 2;
+            transition: transform 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Keadaan saat Surat Terbuka */
+        .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 1; }
+        .envelope-wrapper.open .wax-seal { transform: scale(0); }
+        .envelope-wrapper.open .card-inside { transform: translateY(-90px); z-index: 4; }
+
+        /* --- SCREEN 2: DIARY RAHASIA --- */
+        .diary-box {
+            background: #fff;
+            border: 3px solid var(--pink-dark);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 100%;
+        }
+
+        .lock-icon {
+            font-size: 45px;
+            cursor: pointer;
+            margin: 20px 0;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .lock-icon.unlock { animation: wiggle 0.5s ease infinite alternate; }
+
+        @keyframes wiggle {
+            from { transform: rotate(-10deg); } to { transform: rotate(10deg); }
+        }
+
+        /* --- SCREEN 3: MEMORIES (TUMPUKAN FOTO) --- */
+        .photo-stack {
+            position: relative;
+            width: 240px;
+            height: 280px;
+            margin: 20px auto;
+        }
+
+        .photo-card {
+            position: absolute;
+            width: 100%; height: 100%;
+            background: white;
+            padding: 12px;
+            padding-bottom: 35px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            cursor: grab;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            transform-origin: center bottom;
+        }
+
+        .photo-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+
+        /* --- SCREEN 4: KUE ULANG TAHUN --- */
+        .cake-container { position: relative; margin: 30px 0; }
+        .cake { font-size: 80px; line-height: 1; }
+        .knife-slider {
+            width: 80%;
+            margin: 20px auto;
+            -webkit-appearance: none;
+            background: #fff;
+            height: 8px;
+            border-radius: 5px;
+            outline: none;
+        }
+        .knife-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 30px; height: 30px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="red"><path d="M19.59,12L22,14.41V22H14.41L12,19.59L17.59,14L12,8.41L14.41,6L22,13.59L19.59,12M2,21L10.41,12.59L7.59,9.76L9,8.34L13.66,13L12.24,14.41L9.41,11.59L2,19V21Z"/></svg>') no-repeat center;
+            cursor: pointer;
+        }
+
+        /* --- SCREEN 5: BALLOON WISHES --- */
+        .bubble-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+            margin: 25px 0;
+        }
+        .bubble {
+            background: white;
+            border: 2px solid var(--pink-light);
+            padding: 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+        .bubble:hover { transform: scale(1.05); background: #fff5f7; }
+        .bubble.popped { transform: scale(0); opacity: 0; pointer-events: none; }
+        .wish-output { font-style: italic; font-weight: bold; min-height: 40px; color: var(--pink-dark); }
+
+        /* --- SCREEN 6: KADO --- */
+        .gift-box { font-size: 90px; cursor: pointer; transition: transform 0.3s; }
+        .gift-box:hover { transform: scale(1.1) rotate(5deg); }
+    </style>
+</head>
+<body>
+
+    <!-- REFERENSI AUDIO UTAMA -->
+    <audio id="bgMusic" src="lagu.mp3.mpeg" loop></audio>
+
+    <!-- STEP 1: AMPLOP -->
+    <div class="screen active" id="step1">
+        <h2 style="color: var(--pink-dark);">hai sayang</h2>
+        <br><br>
+        <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+            <div class="flap"></div>
+            <div class="pocket"></div>
+            <div class="card-inside" id="insideCard">
+                <h4 style="color: var(--pink-dark); margin-bottom: 5px;">Happy Birthday! 🎉</h4>
+                <p style="font-size: 0.75rem;">Ada kejutan kecil spesial di dalam sini buat kamu.</p>
+                <button class="btn-next" style="font-size: 0.8rem; padding: 6px 12px; margin-top: 10px;" onclick="nextScreen(2, event)">Lanjut ➔</button>
+            </div>
+            <div class="wax-seal">❤️</div>
+        </div>
+        <p class="instruction-text" id="envelopeText">Ketuk love pada surat..❤️</p>
+    </div>
+
+    <!-- STEP 2: DIARY KUNCI -->
+    <div class="screen" id="step2">
+        <h2>di baca yaa sayang📖</h2>
+        <p style="font-size: 0.9rem; margin-top: 5px;">Ketuk kunci yang terkunci untuk membuka kuncinya & membacanya</p>
+        <br>
+        <div class="diary-box">
+            <div class="lock-icon" id="lockBtn" onclick="unlockDiary()">🔒</div>
+            <div id="diaryText" style="display: none; text-align: justify; font-size: 0.95rem; line-height: 1.6;">
+                <b style="color: var(--pink-dark);">hai orang yang aku sayang,</b><br>
+                Setiap momen bersamamu terasa seperti mimpi yang paling indah. Kamu adalah segalanya bagiku – tawa, kebahagiaan, dan semua warna di hariku. Di hari spesialmu ini, aku ingin kamu tahu betapa berartinya kehadiranmu. <br><br>
+                <center><button class="btn-next" onclick="nextScreen(3)">lanjut ➔</button></center>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 3: MEMORIES -->
+    <div class="screen" id="step3">
+        <h2>SENYUM YANG TAK TERLUPAKAN 📸</h2>
+        <p style="font-size: 0.9rem;">Tarik atau klik foto untuk melihat foto berikutnya sayang!</p>
+        <div class="photo-stack" onclick="popPhoto()">
+            <!-- Ganti src di bawah ini dengan link foto aslimu/ayang -->
+            <div class="photo-card" style="transform: rotate(-4deg);"><img src="FOTO1.jpeg" alt="Cat 1"></div>
+            <div class="photo-card" style="transform: rotate(3deg);"><img src="foto2.jpeg" alt="Love 2"></div>
+            <div class="photo-card" style="transform: rotate(-2deg);"><img src="foto3.jpeg" alt="love3"></div>
+        </div>
+        <button class="btn-next" id="btnToCake" style="display:none;" onclick="nextScreen(4)">Lanjut Potong Kuenyaa! 🎂</button>
+    </div>
+
+    <!-- STEP 4: POTONG KUE -->
+    <div class="screen" id="step4">
+        <h2 id="cakeHeader">Time for Cake! 🎂</h2>
+        <p id="cakeSub" style="font-size: 0.9rem;">Tarik pisau pemotong dari kiri ke kanan untuk membagi kuenya!</p>
+        <div class="cake-container">
+            <div class="cake" id="cakeEmoji">🎂</div>
+        </div>
+        <input type="range" min="0" max="100" value="0" class="knife-slider" id="knifeRange" oninput="checkCut(this.value)">
+        <button class="btn-next" id="btnToWishes" style="display:none;" onclick="nextScreen(5)">Lanjut Permohonan ✨</button>
+    </div>
+
+    <!-- STEP 5: BALON HARAPAN -->
+    <div class="screen" id="step5">
+        <h2>Floating Wishes 🎈</h2>
+        <p style="font-size: 0.85rem;">Pecahkan gelembung sabun kaca untuk mengabulkan harapanmu SAYANG!</p>
+        <div class="bubble-grid">
+            <div class="bubble" onclick="popBubble(this, 'Semoga kamu selalu sehat & panjang umur! 🌟')">Sehat Selalu</div>
+            <div class="bubble" onclick="popBubble(this, 'Bahagia terus setiap harinya ya sayang! 🥰')">Bahagia Selalu</div>
+            <div class="bubble" onclick="popBubble(this, 'Semua impian besar kamu bisa terwujud! 🚀')">lancar selalu</div>
+            <div class="bubble" onclick="popBubble(this, 'Sukses selalu dalam karir & studi! 🎓')">Sukses Selalu</div>
+        </div>
+        <div class="wish-output" id="wishText"></div>
+        <button class="btn-next" id="btnToGift" style="display:none;" onclick="nextScreen(6)">Open Your Gift 🎁</button>
+    </div>
+
+    <!-- STEP 6: KADO -->
+    <div class="screen" id="step6">
+        <h2>Satu Hal Lagi... 🎁</h2>
+        <p style="font-size: 0.9rem; margin-bottom: 30px;">Ketuk kotak kado  untuk membuka hadiah spesialmu!</p>
+        <div class="gift-box" id="gift" onclick="openGift()">🎁</div>
+        <h3 id="giftResult" style="margin-top: 20px; color: var(--pink-dark);"></h3>
+    </div>
+
+    <script>
+        // Memulai background animasi hati otomatis
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerText = ['❤️', '💖', '💕', '✨'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 400);
+
+        const music = document.getElementById('bgMusic');
+
+        // Step 1: Amplop Berinteraksi
+        function openEnvelope() {
+            const env = document.getElementById('envelope');
+            if(!env.classList.contains('open')) {
+                env.classList.add('open');
+                document.getElementById('envelopeText').innerText = "Terbuka! Tekan tombol lanjut sayang";
+                music.play().catch(() => console.log("Interaksi dibutuhkan untuk musik"));
+            }
+        }
+
+        // Navigasi Pindah Screen
+        function nextScreen(screenNum, event) {
+            if (event) event.stopPropagation(); // Mencegah bentrok klik amplop
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + screenNum).classList.add('active');
+        }
+
+        // Step 2: Unlock Diary
+        function unlockDiary() {
+            const lock = document.getElementById('lockBtn');
+            lock.classList.add('unlock');
+            lock.innerText = "🔓";
+            setTimeout(() => {
+                lock.style.display = 'none';
+                document.getElementById('diaryText').style.display = 'block';
+            }, 800);
+        }
+
+        // Step 3: Tumpukan Foto
+        let photoCount = 3;
+        function popPhoto() {
+            const cards = document.querySelectorAll('.photo-card');
+            if(cards.length > 0) {
+                const topCard = cards[cards.length - 1];
+                topCard.style.transform = 'translateY(-150%) rotate(45deg)';
+                topCard.style.opacity = '0';
+                setTimeout(() => {
+                    topCard.remove();
+                    photoCount--;
+                    if(photoCount === 0) {
+                        document.getElementById('btnToCake').style.display = 'inline-block';
+                    }
+                }, 300);
+            }
+        }
+
+        // Step 4: Potong Kue
+        function checkCut(val) {
+            if(val >= 85) {
+                document.getElementById('cakeEmoji').innerText = "🍰❣🍰";
+                document.getElementById('cakeHeader').innerText = "Yummy! Buat permohonan...";
+                document.getElementById('cakeSub').innerText = "Lilinnya sudah padam ditiup cinta! ❤️";
+                document.getElementById('btnToWishes').style.display = 'inline-block';
+            }
+        }
+
+        // Step 5: Balon Harapan
+        let bubblePopped = 0;
+        function popBubble(element, message) {
+            if(!element.classList.contains('popped')) {
+                element.classList.add('popped');
+                document.getElementById('wishText').innerText = message;
+                bubblePopped++;
+                if(bubblePopped >= 4) {
+                    document.getElementById('btnToGift').style.display = 'inline-block';
+                }
+            }
+        }
+
+        // Step 6: Hadiah Final
+        function openGift() {
+            const gift = document.getElementById('gift');
+            gift.innerText = "👑❤️👑";
+            gift.style.transform = "scale(1.2)";
+            document.getElementById('giftResult').innerText = "I Love You More! Selamat Ulang Tahun Sayang! 🥰";
+        }
+    </script>
+</body>
+</html>
